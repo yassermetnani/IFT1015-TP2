@@ -1,0 +1,5 @@
+Ce travail est à faire en groupes de 2 étudiants.
+### Travail en groupe
+Ici on cherche grou..pe avec deux points littéraux.
+Un chemin Unix ressemble à /home/yasser.
+Ligne avec titi et toto.
