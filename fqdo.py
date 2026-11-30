@@ -21,14 +21,18 @@ def numLignes(texte):
     liste = decouperEnLignes(texte)
     resultat = ""
     for i in range(len(liste)):
-        resultat += str(i) + ": " + liste[i] + "\n"
+        resultat += str(i + 1) + ": " + liste[i] + "\n"
     return resultat
 
 def trouver(motif, bloc):
     lignes = decouperEnLignes(bloc)
+    found = False
     for ligne in lignes :
         if str(motif) in ligne:
             print(ligne)
+            found = True
+    if not found:
+        print("Aucune occurrence du motif", motif, "n'a été trouvée dans le fichier.")
 
 # Arguments optionnels seuls et pas assez d'arguments
 
