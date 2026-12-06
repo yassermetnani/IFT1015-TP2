@@ -4,8 +4,12 @@
 
 import sys
 
+# Fonction prise des notes de cours
+
 def readFile(path):
     return open(path, 'rb').read().decode('utf-8')
+
+# Fonction prise des notes de cours
 
 def decouperEnLignes(texte):
     lignes = texte.split('\r\n')
@@ -17,22 +21,60 @@ def decouperEnLignes(texte):
         lignes.pop()
     return lignes
 
-def numLignes(texte):
-    liste = decouperEnLignes(texte)
-    resultat = ""
-    for i in range(len(liste)):
-        resultat += str(i + 1) + ": " + liste[i] + "\n"
-    return resultat
-
 def trouver(motif, bloc):
     lignes = decouperEnLignes(bloc)
     found = False
-    for ligne in lignes :
-        if str(motif) in ligne:
-            print(ligne)
+    for i in range(len(lignes)) :
+        if correspond_virgules(motif, lignes[i]):
+            print(lignes[i])
             found = True
     if not found:
         print("Aucune occurrence du motif", motif, "n'a été trouvée dans le fichier.")
+
+def trouver_num(motif, bloc):
+    lignes = decouperEnLignes(bloc)
+    found = False
+    for i in range(len(lignes)):
+        if correspond_virgules(motif, lignes[i]):
+            print(i + 1, ":", lignes[i])
+            found = True
+    if not found:
+        print("Aucune occurrence du motif", motif, "n'a été trouvée dans le fichier.")
+
+
+def points(motif):
+    return motif.split("..")
+
+def virgules(motif):
+    return motif.split(",,")
+
+def modif(motif):
+    return motif.replace("//", "\x00")
+
+def echap(motif):
+    return motif.replace("/", "")
+
+def slash(motif):
+    return motif.replace("\x00", "/")
+
+def correspond(motif, ligne):
+    morceaux = points(motif)
+    position = 0
+    for morceau in morceaux:
+        morceau = slash(echap(morceau))
+        index = ligne.find(morceau, position)
+        if index == -1:
+            return False
+        position = index + len(morceau)
+    return True
+
+def correspond_virgules(motif, ligne):
+    motif = modif(motif)
+    options = virgules(motif)
+    for i in range(len(options)):
+        if correspond(options[i], ligne):
+            return True 
+    return False 
 
 # Arguments optionnels seuls et pas assez d'arguments
 
@@ -50,6 +92,7 @@ if len(sys.argv) == 3:
     motif = sys.argv[1]
     fichier = sys.argv[2]
     contenu = readFile(fichier)
+
     trouver(motif, contenu)
 
 # Avec arguments optionnels
@@ -71,8 +114,7 @@ if len(sys.argv) == 4:
         trouver(motif, contenu)
 
     elif arg_optionnel == "-n":
-        contenu = numLignes(contenu)
-        trouver(motif, contenu)
+        trouver_num(motif, contenu)
 
     elif arg_optionnel[0] == "-":
         print("Erreur: Argument optionnel inconnu")
