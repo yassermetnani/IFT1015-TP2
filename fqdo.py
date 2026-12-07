@@ -79,7 +79,7 @@ def correspond_virgules(motif, ligne):
 # Arguments optionnels seuls et pas assez d'arguments
 
 if len(sys.argv) == 2 and "-h" in sys.argv:
-    print("fqdo.py <arg optionnel> <motif> <fichier>\nArguments optionnels:\n-v: Affiche une brève description de la commande et son numéro de version.\n-n: Affiche les numéros de ligne des sorties.\n")
+    print("fqdo.py <arg optionnel> <motif> <fichier>\nArguments optionnels:\n-v: Affiche une brève description de la commande et son numéro de version.\n-n: Affiche les numéros de ligne des sorties.\n-h: Affiche l'aide\n")
 elif len(sys.argv) == 2 and "-v" in sys.argv:
     print("version 1.0 - Ce code cherche les occurrences d'un motif donné dans des fichiers. ")
 elif len(sys.argv) < 3:
