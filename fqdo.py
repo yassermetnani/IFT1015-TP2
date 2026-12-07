@@ -110,7 +110,7 @@ if len(sys.argv) == 4:
         trouver(motif, contenu)
 
     elif arg_optionnel == "-h":
-        print("fqdo.py <arg optionnel> <motif> <fichier>\nArguments optionnels:\n-v: Affiche une brève description de la commande et son numéro de version.\n-n: Affiche les numéros de ligne des sorties.\n")
+        print("fqdo.py <arg optionnel> <motif> <fichier>\nArguments optionnels:\n-v: Affiche une brève description de la commande et son numéro de version.\n-n: Affiche les numéros de ligne des sorties.\n-h: Affiche l'aide\n")
         trouver(motif, contenu)
 
     elif arg_optionnel == "-n":
